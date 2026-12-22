@@ -18,11 +18,17 @@ import (
 )
 
 func NewPgsqlConn() *sqlx.DB {
+	dbPort := env.AppEnv.DBPort
+	if dbPort == "" {
+		dbPort = "5432"
+	}
+
 	dbx, err := sqlx.Connect("postgres", fmt.Sprintf(
-		"user=%s password=%s host=%s dbname=%s sslmode=disable",
+		"user=%s password=%s host=%s port=%s dbname=%s sslmode=disable",
 		env.AppEnv.DBUser,
 		env.AppEnv.DBPass,
 		env.AppEnv.DBHost,
+		dbPort,
 		env.AppEnv.DBName,
 	))
 
