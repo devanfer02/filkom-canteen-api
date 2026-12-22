@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="result"></div>
+</body>
+<script>
+    async function fetchData() {
+        const res = await fetch("https://filkom-api.dvnnfrr.my.id/auth/login", {
+            method: 'POST',
+            body: JSON.stringify({
+                email: "devan@gmail.com",
+                password: "devan@gmail.com",
+            })
+        })
+        const data = await res.json()
+
+        document.getElementById("result").innerHTML = data
+        console.log(data) 
+    }
+
+    fetchData();
+</script>
+</html>
