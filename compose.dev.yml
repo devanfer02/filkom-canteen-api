@@ -1,0 +1,35 @@
+# Local dev dependencies only. The api and auth run on the host (see Makefile).
+# api/docker-compose.yml and auth/docker-compose.yml stay the VPS stacks.
+name: filkom-canteen-dev
+services:
+  db:
+    image: postgres:16.1
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: filkom_canteen
+      TZ: Asia/Jakarta
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - filkom-canteen-dev-data:/var/lib/postgresql/data
+      # Defines generate_ulid() and the enum types the migrations depend on.
+      - ./api/internal/infra/database/pgsql/init/000000_defines.sql:/docker-entrypoint-initdb.d/000000_defines.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d filkom_canteen"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  filkom-canteen-dev-data:

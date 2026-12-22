@@ -17,7 +17,7 @@ help:
 
 .PHONY: run
 run:
-	go run ./app/cmd/main.go
+	go run ./cmd/app
 
 .PHONY: air
 air:
